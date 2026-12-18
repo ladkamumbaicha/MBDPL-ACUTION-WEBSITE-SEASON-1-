@@ -15,7 +15,7 @@ export function deletePlayer(d,id){
   t.purse+=p.sold;
  }
  d.players=d.players.filter(x=>x.id!==id);
- if(a.currentPlayer===id)Object.assign(a,{active:false,currentPlayer:'',currentBid:0,bidTeam:''});
+ if(a.currentPlayer===id)Object.assign(a,{active:false,currentPlayer:'',currentBid:0,bidTeam:'',reauction:false});
  // Keep prior bids and sales as historical records; no synthetic sale events.
  return d;
 }

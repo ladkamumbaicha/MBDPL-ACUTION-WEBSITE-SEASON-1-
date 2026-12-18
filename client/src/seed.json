@@ -93,6 +93,7 @@
   "matches": [],
   "auction": {
     "active": false,
+    "reauction": false,
     "currentPlayer": "",
     "currentBid": 3000,
     "bidTeam": "",

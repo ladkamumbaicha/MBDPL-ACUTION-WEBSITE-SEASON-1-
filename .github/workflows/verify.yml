@@ -1,0 +1,41 @@
+name: Verify production
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok'"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/mbdpl_ci
+      MBDPL_STATE_ID: ci-test
+      ADMIN_PIN: '0812'
+      JWT_SECRET: 'ci-only-never-use-in-production-test-secret-1234567890'
+      PORT: '4000'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: |
+          npm run api > /tmp/mbdpl-api.log 2>&1 &
+          node checks/api-smoke.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium firefox webkit
+      - run: |
+          MBDPL_UI_WIDTH=1440 node checks/admin-preview.mjs
+          MBDPL_UI_WIDTH=390 node checks/admin-preview.mjs
+      - run: |
+          if ! curl -fsS http://127.0.0.1:4000/api/health; then npm run api > /tmp/mbdpl-api.log 2>&1 & fi
+          npm run dev > /tmp/mbdpl-vite.log 2>&1 &
+          node checks/browser-smoke.mjs
+      - if: failure()
+        run: cat /tmp/mbdpl-api.log /tmp/mbdpl-vite.log 2>/dev/null || true

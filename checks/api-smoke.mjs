@@ -20,7 +20,7 @@ state.players.push({id:'ci-player',name:'CI Player',role:'Batter',photoUrl});
 state=(await request('/api/state',{method:'PUT',token,body:state})).data;
 assert.equal(state.players[0].photoUrl,photoUrl);
 await request('/api/state',{method:'PUT',token,body:{...state,revision:state.revision-1},status:409});
-async function action(action,team,amount){state=(await request('/api/auction',{method:'POST',token,body:{action,team,amount,revision:state.revision}})).data}
+async function action(action,team,amount,playerId){state=(await request('/api/auction',{method:'POST',token,body:{action,team,amount,playerId,revision:state.revision}})).data}
 assert.equal((await fetch(base+'/api/state?since='+state.revision)).status,204);const previousRevision=state.revision;await action('next');await action('bid','t1',4375);await action('sold');assert.deepEqual(state.auction.events.map(e=>e.type),['bid','sold']);assert.equal((await request('/api/state?since='+previousRevision)).revision,state.revision);
 assert.equal(state.players[0].team,'t1');assert.equal(state.teams[0].purse,95625);
 const persisted=await request('/api/state');assert.equal(persisted.players[0].status,'SOLD');assert.equal(persisted.players[0].photoUrl,photoUrl);
@@ -32,5 +32,13 @@ const {default:mongoose}=await import('mongoose');await mongoose.connect(process
 try{await mongoose.connection.collection('states').updateOne({_id:'ci-test'},{$push:{'data.players':{id:'old',name:'Old photo',role:'Batter',status:'AVAILABLE',photoUrl:'/api/photos/'+'a'.repeat(64)}} ,$inc:{revision:1}})}finally{await mongoose.disconnect()}
 state=await request('/api/state');state.players.push({id:'new',name:'New photo',role:'Batter',photoUrl});state=(await request('/api/state',{method:'PUT',token,body:state})).data;assert.equal(state.players.length,2);
 const bad=structuredClone(state);bad.players[1].photoUrl='/api/photos/'+'b'.repeat(64);await request('/api/state',{method:'PUT',token,body:bad,status:400});
-await action('next');await request('/api/players/delete',{method:'POST',token,body:{id:'old',revision:state.revision},status:409});await action('unsold');for(const id of ['old','new'])state=(await request('/api/players/delete',{method:'POST',token,body:{id,revision:state.revision}})).data;await action('reset');assert.equal(state.players.length,0);
-console.log('API integration passed: login, authorization, photo upload/retrieval, persistence, revision conflict, bidding, sale and reset.');
+await action('next');await request('/api/players/delete',{method:'POST',token,body:{id:'old',revision:state.revision},status:409});await action('unsold');
+await request('/api/auction',{method:'POST',token,body:{action:'reauction',playerId:'old',revision:state.revision},status:400});
+await action('next');await action('unsold');
+await action('reauction',undefined,undefined,'old');assert.equal(state.auction.currentPlayer,'old');assert.equal(state.auction.currentBid,3000);assert.equal(state.auction.reauction,true);assert.equal(state.auction.bidTeam,'');
+await action('clear');assert.equal(state.players.find(p=>p.id==='old').status,'UNSOLD');
+await action('reauction',undefined,undefined,'old');await action('bid','t1',8000);await action('sold');assert.equal(state.players.find(p=>p.id==='old').status,'SOLD');assert.equal(state.teams[0].purse,92000);
+await action('reauction',undefined,undefined,'new');await action('unsold');assert.equal(state.players.find(p=>p.id==='new').status,'UNSOLD');
+assert.equal((await request('/api/state')).teams[0].purse,92000);
+for(const id of ['old','new'])state=(await request('/api/players/delete',{method:'POST',token,body:{id,revision:state.revision}})).data;await action('reset');assert.equal(state.players.length,0);
+console.log('API integration passed: login, authorization, photo upload/retrieval, persistence, revision conflict, bidding, sale, re-auction and reset.');
