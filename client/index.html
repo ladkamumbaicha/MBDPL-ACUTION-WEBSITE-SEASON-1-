@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1932" />
+    <meta name="description" content="Mira Bhayandar Darji Premier League — Season 1 live player auction" />
+    <link rel="preload" href="/logo-screen.webp" as="image" type="image/webp" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <!-- Start the public data request while the UI assets are loading. -->
+    <script>
+      (() => {
+        if (!window.fetch || !window.AbortController) return;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        window.__mbdplBootState = fetch('/api/state', {cache:'no-store', signal:controller.signal})
+          .then(response => response.ok && response.status !== 204 ? response.json() : null)
+          .catch(() => null)
+          .finally(() => clearTimeout(timer));
+      })();
+    </script>
+    <title>MBDPL Season 1 | Player Auction</title>
+  </head>
+  <body>
+    <div id="root">
+      <div class="app auction-site public-site">
+        <header class="site-header"><div class="header-inner"><div class="league-brand">
+          <img src="/logo-screen.webp" alt="MBDPL league logo" width="56" height="56">
+          <div><strong>MBDPL <span>SEASON 1</span></strong><small>Mira Bhayandar Darji Premier League</small></div>
+        </div></div></header>
+        <main class="main"><div class="content"><section class="public-auction-flow" aria-label="Player auction">
+          <div class="auction-title"><div><h1>Auction room</h1><p>Season 1 <span> / </span> Official player auction</p></div></div>
+          <div class="auction-layout stacked-auction"><section class="auction-main panel" aria-label="Auction stage">
+            <div class="stage-banner"><div>AUCTION STAGE</div><span>SEASON 1</span></div>
+            <div class="auction-empty"><img src="/logo-screen.webp" alt="" class="stage-logo"><div><h2>The auction floor</h2><p>Follow player bids, confirmed purchases and team purses.</p></div></div>
+            <div class="stage-footer"><span>Official player auction</span><span>Season 1</span></div>
+          </section></div>
+        </section></div></main>
+      </div>
+    </div>
+    <noscript><p>Please enable JavaScript to view the live player auction.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

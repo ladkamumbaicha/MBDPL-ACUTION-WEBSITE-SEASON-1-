@@ -1,0 +1,11 @@
+{
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index"
+    }
+  ],
+  "installCommand": "npm install", "framework": null
+}

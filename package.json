@@ -1,0 +1,1 @@
+{"name":"mbdpl-production","private":true,"type":"module","workspaces":["client","server"],"scripts":{"build":"npm --prefix client run build","dev":"npm run dev -w client","api":"node server/src/local.js","test":"node --test tests/*.test.js"},"engines":{"node":"22.x"}}

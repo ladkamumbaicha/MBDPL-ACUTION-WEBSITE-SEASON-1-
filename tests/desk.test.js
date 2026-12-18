@@ -1,0 +1,9 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {availablePlayers,suggestedBid,QUICK_BID_STEPS,quickBidTotal} from '../client/src/desk.js'
+import {validBid} from '../client/src/live.js'
+const players=[{id:'a',name:'Amit Shah',status:'SOLD'},{id:'b',name:'Ravi Patel',status:'AVAILABLE'},{id:'c',name:'Ravi Desai',status:'AVAILABLE'},{id:'d',name:'Other',status:'UNSOLD'}]
+test('desk search filters available players without changing original roster numbers',()=>{assert.deepEqual(availablePlayers(players).map(p=>p.number),[2,3]);assert.deepEqual(availablePlayers(players,' RAVI ').map(p=>p.id),['b','c']);assert.deepEqual(availablePlayers(players,'3').map(p=>p.id),['c']);assert.deepEqual(availablePlayers(players,'1'),[]);assert.deepEqual(availablePlayers(players,'Other'),[]);assert.equal(players[1].number,undefined)})
+test('desk suggested bid starts at opening price and stays within purse',()=>{const a={currentBid:3000,bidTeam:''};assert.equal(suggestedBid(a,{purse:4000}),'3000');assert.equal(suggestedBid(a,{purse:2999}),'');assert.equal(suggestedBid({...a,bidTeam:'t1'},{purse:3200}),'');assert.equal(suggestedBid({...a,bidTeam:'t1'},{purse:3000}),'');assert.equal(suggestedBid({...a,bidTeam:'t1'},{purse:5000}),'4000');assert.ok(validBid({...a,bidTeam:'t1'},{purse:3200},3200))})
+
+test('quick bids contain only the four requested increases and respect purse validation',()=>{const a={currentBid:3000,bidTeam:'t1'};assert.deepEqual(QUICK_BID_STEPS,[1000,2000,3000,5000]);assert.deepEqual(QUICK_BID_STEPS.map(step=>quickBidTotal(a,step)),[4000,5000,6000,8000]);assert.equal(validBid(a,{purse:3999},quickBidTotal(a,1000)),false);assert.equal(validBid(a,{purse:8000},quickBidTotal(a,5000)),true);assert.equal(validBid(a,{purse:7999},quickBidTotal(a,5000)),false);assert.equal(suggestedBid(a,{purse:4000}),'4000')});

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {adminConfig,matchesPin} from '../server/src/auth-config.js';
+const secret='x'.repeat(48);
+test('PIN preserves leading zero and overrides old password',()=>{const c=adminConfig({ADMIN_PIN:'0799',ADMIN_PASSWORD:'old',JWT_SECRET:secret});assert.equal(c.pin,'0799');assert.ok(matchesPin('0799',c.pin));for(const x of ['799',799,'old','',undefined,null])assert.equal(matchesPin(x,c.pin),false)});
+test('missing and weak config is rejected, legacy password supported',()=>{for(const env of [{},{ADMIN_PIN:'0799',JWT_SECRET:'short'},{ADMIN_PIN:'0799',JWT_SECRET:' '.repeat(40)}])assert.throws(()=>adminConfig(env),{status:503});assert.equal(adminConfig({ADMIN_PASSWORD:'legacy-password',JWT_SECRET:secret}).pin,'legacy-password')});

@@ -1,0 +1,104 @@
+{
+  "tournament": {
+    "name": "Mira Bhayandar Darji Premier League",
+    "short": "MBDPL",
+    "season": "SEASON 1",
+    "tagline": "One community. One trophy. One champion.",
+    "status": "REGISTRATION OPEN",
+    "venue": "Mira Bhayandar, Maharashtra",
+    "budget": 100000,
+    "currency": "\u20b9"
+  },
+  "teams": [
+    {
+      "id": "t1",
+      "name": "Rising Titans",
+      "short": "RT",
+      "color": "#237bff",
+      "owner": "",
+      "purse": 100000,
+      "played": 0,
+      "won": 0,
+      "lost": 0,
+      "points": 0,
+      "nrr": "0.00"
+    },
+    {
+      "id": "t2",
+      "name": "Tufan",
+      "short": "TF",
+      "color": "#e7b957",
+      "owner": "",
+      "purse": 100000,
+      "played": 0,
+      "won": 0,
+      "lost": 0,
+      "points": 0,
+      "nrr": "0.00"
+    },
+    {
+      "id": "t3",
+      "name": "Mahadev Boys",
+      "short": "MB",
+      "color": "#8b6cff",
+      "owner": "",
+      "purse": 100000,
+      "played": 0,
+      "won": 0,
+      "lost": 0,
+      "points": 0,
+      "nrr": "0.00"
+    },
+    {
+      "id": "t4",
+      "name": "Darji Strikers",
+      "short": "DS",
+      "color": "#22c99a",
+      "owner": "",
+      "purse": 100000,
+      "played": 0,
+      "won": 0,
+      "lost": 0,
+      "points": 0,
+      "nrr": "0.00"
+    },
+    {
+      "id": "t5",
+      "name": "Bhayandar Boys",
+      "short": "BB",
+      "color": "#ff7766",
+      "owner": "",
+      "purse": 100000,
+      "played": 0,
+      "won": 0,
+      "lost": 0,
+      "points": 0,
+      "nrr": "0.00"
+    },
+    {
+      "id": "t6",
+      "name": "Youth Power",
+      "short": "YP",
+      "color": "#52caff",
+      "owner": "",
+      "purse": 100000,
+      "played": 0,
+      "won": 0,
+      "lost": 0,
+      "points": 0,
+      "nrr": "0.00"
+    }
+  ],
+  "players": [],
+  "matches": [],
+  "auction": {
+    "active": false,
+    "currentPlayer": "",
+    "currentBid": 3000,
+    "bidTeam": "",
+    "history": [],
+    "events": []
+  },
+  "announcements": [],
+  "gallery": []
+}
