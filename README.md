@@ -102,3 +102,7 @@ The admin navigation includes Tournament. Choose a registered player for Man of 
 This release uses a green and gold theme. Existing MongoDB state, auction results, team purses, player photographs and re-auction remain in place. Keep the existing environment variables and state ID on deployment. Back up the database and test the deployed site before an event. A 4-digit PIN is weak for a public admin panel; set a stronger ADMIN_PIN.
 
 Verification: 27 unit tests and the production build passed. The tournament editor and public updates were checked in isolated Chromium at desktop and phone widths using intercepted requests. A live MongoDB connection and deployment were not verified.
+
+## DV Studio theme
+
+The charcoal and lime theme follows DV Studio. The footer links to dakshvasaniportfolio.dpdns.org. Auction, standings, awards and database configuration remain unchanged. Verify the portfolio URL and the live deployment before sharing.

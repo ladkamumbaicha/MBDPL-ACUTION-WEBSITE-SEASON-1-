@@ -385,3 +385,39 @@ body{background:#edf3f1;color:#102c2c}
 .tournament-save{justify-self:start}
 .admin-site .desk-nav .secondary.selected{background:#167d63;border-color:#167d63}
 @media(max-width:720px){.tournament-showcase{grid-template-columns:1fr}.points-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.standings th,.standings td{padding:10px 6px}.award-player .player-avatar.big{width:78px;height:90px}.award-player h3{font-size:20px}}
+
+/* DV Studio colour palette */
+:root{--line:#34372f;--muted:#a9aea1;--shadow:0 10px 32px #0003}
+body{background:#10110f;color:#f2f2e9}
+.site-header{background:#171914;border-bottom:1px solid #35392e}
+.public-site .content,.admin-site .content{color:#f2f2e9}
+.public-site .auction-title h1{color:#f2f2e9}
+.public-site .auction-main.panel,.operator-stage{background:radial-gradient(ellipse at 15% 100%,#344820,transparent 65%),linear-gradient(120deg,#151b12,#202a18);border-color:#536638;color:#f2f2e9}
+.public-site .stage-banner{background:#151b12}
+.public-site .panel,.admin-site .panel,.admin-site .desk-nav,.admin-site .operator-counts{background:#1b1e18;color:#f2f2e9;border-color:#34372f;box-shadow:0 10px 30px #0002}
+.public-site .primary,.admin-site .primary{background:#d5fa62;color:#17200e;border-color:#d5fa62;border-radius:100px}
+.public-site .primary:hover,.admin-site .primary:hover{background:#e3ff8a;color:#17200e}
+.admin-site .desk-nav .secondary.selected{background:#d5fa62;border-color:#d5fa62;color:#14180c}
+.admin-site .desk-nav .secondary{color:#c4c9bd}
+.admin-site .desk-nav .secondary:hover{background:#303829;color:#efffd5}
+.public-site h1,.public-site h2,.public-site h3,.public-site strong,.public-site b,.admin-site h1,.admin-site h2,.admin-site h3{color:#f2f2e9}
+.public-site .stat-tile strong,.standings td strong{color:#d5fa62}
+.public-site p,.public-site small,.admin-site p,.admin-site small{color:#b1b7a9}
+.public-site .purse-table-head,.admin-site .operator-amount-column,.admin-site .operator-chosen{background:#292e24;border-color:#3a4433;color:#dce8d0}
+.purse-row,.history-row,.standings th,.standings td,.editor-standings fieldset,.operator-budget-row{border-color:#343a30!important}
+.match-award{background:linear-gradient(140deg,#2b3520,#1b2118)!important}
+.award-heading,.match-award .section-kicker,.section-kicker{color:#d5fa62}
+.standings thead th,.standings>small{color:#b1b7a9}
+.admin-site .desk-team-option,.admin-site .secondary,.admin-site .operator-selection{background:#242920;color:#ebf0e5;border-color:#414b3c}
+.admin-site .desk-team-option.selected{background:#34452b;border-color:#d5fa62;color:#f2f2e9}
+.admin-site input,.admin-site select,.admin-site textarea{background:#141713;color:#f2f2e9;border-color:#4a5544}
+.admin-site input:focus,.admin-site select:focus{outline:2px solid #d5fa62;outline-offset:1px}
+.admin-site .operator-counts strong,.admin-site .operator-team-name b,.admin-site .operator-team-purse,.admin-site .operator-budget-row strong,.admin-site .operator-pick-fields label,.admin-site .operator-amount-column label{color:#f2f2e9}
+.admin-site .operator-result-summary,.admin-site .operator-locked .operator-ready-icon{background:#293126;color:#f2f2e9;border-color:#475440}
+.admin-site .operator-result-summary strong,.admin-site .operator-result-summary p,.admin-site .operator-locked h2{color:#f2f2e9}
+.public-site .team-list .team-card,.public-site .squad-entry{color:#f2f2e9;border-color:#34372f}
+.public-site .squad-name h3,.public-site .squad-metrics strong,.public-site .squad-player-name strong,.public-site .squad-player-price{color:#f2f2e9}
+.public-site .squad-roster-heading,.public-site .squad-roster-list li{border-color:#34372f}
+.site-footer{border-top:1px solid #34372f;color:#b1b7a9}
+.site-footer a{color:#d5fa62}
+::selection{background:#a855f7;color:#fff}
