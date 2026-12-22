@@ -106,3 +106,7 @@ Verification: 27 unit tests and the production build passed. The tournament edit
 ## DV Studio theme
 
 The charcoal and lime theme follows DV Studio. The footer links to dakshvasaniportfolio.dpdns.org. Auction, standings, awards and database configuration remain unchanged. Verify the portfolio URL and the live deployment before sharing.
+
+## DV Studio contrast update
+
+Dark surfaces and lime accents improve card, badge, bid and footer readability. Recent bids appear before sold players and team squads. Admin sign-in uses the existing server-side ADMIN_PIN and JWT_SECRET settings. The site remains connected to the existing MongoDB state.

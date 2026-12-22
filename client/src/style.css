@@ -421,3 +421,56 @@ body{background:#10110f;color:#f2f2e9}
 .site-footer{border-top:1px solid #34372f;color:#b1b7a9}
 .site-footer a{color:#d5fa62}
 ::selection{background:#a855f7;color:#fff}
+
+/* DV Studio: consistent dark surfaces and legible contrast */
+:root{--ink:#f2f2e9;--muted:#b4b9ae;--line:#353a31;--blue:#d5fa62}
+body,.main{background:#10110f;color:#f2f2e9}
+.site-header{background:#10110f;border-bottom:1px solid #353a31}
+.public-site .panel,.admin-site .panel,.admin-site .desk-nav,.admin-site .operator-counts{background:#1a1d18;border:1px solid #353a31;color:#f2f2e9}
+.public-site .auction-main.panel,.operator-stage{background:linear-gradient(112deg,#1e2419,#2b3420);border-color:#485a36}
+.match-award{background:#1a1d18!important}
+.match-award .empty-note,.public-site .empty-note,.admin-site .empty-note{background:#242920;border:1px dashed #46503e;color:#d3d9ca}
+.public-site .sold-grid article{background:#242920;border-color:#3b4337;color:#f2f2e9}
+.public-site .sold-grid article b{color:#f2f2e9}
+.public-site .sold-grid article strong{color:#d5fa62}
+.public-site .sold-grid article small{color:#b6bdaf}
+.public-site .history-row{border-color:#394135}
+.public-site .history-row.latest-bid{background:#2c3625;border-left:3px solid #d5fa62}
+.public-site .history-row.latest-bid span,.public-site .history-row.latest-bid b{color:#f5f7ef}
+.public-site .history-row.latest-bid small{color:#c2cdb8}
+.public-site .team-badge,.admin-site .team-badge,.public-site .squad-monogram,.admin-site .squad-monogram{color:#f2f2e9;background:#252a21}
+.public-site .purse-count,.public-site .purse-row>strong{color:#e9f0e1}
+.public-site .purse-table-head{background:#282e25;color:#c5cdbd}
+.public-site .squad-directory-summary,.public-site .squad-roster-heading{color:#bac4b4;border-color:#3b4337}
+.public-site .squad-budget-track{background:#364031}
+.public-site .squad-budget-track>span{background:linear-gradient(90deg,#9acb34,#d5fa62)}
+.public-site .squad-metrics>div{border-color:#444f40}
+.public-site .stage-footer{background:#171d15;border-color:#53624b;color:#d9e7d2}
+.public-site .bid-amount{background:#141a13;border-color:#53624b}
+.public-site .bid-amount>b{color:#d5fa62}
+.public-site .standby-base{background:#273223;border-color:#53624b;color:#eef6e8}
+.site-footer{background:#171a15;color:#c0c8b9;border-color:#343a30}
+.site-footer a{color:#d5fa62;font-weight:700}
+.site-footer a:hover{text-decoration:underline}
+.admin-site .player-card,.admin-site .toolbar,.admin-site .reauction-summary,.admin-site .reauction-row{background:#22271f;border-color:#3c4638;color:#f2f2e9}
+.admin-site .player-info b,.admin-site .player-price b,.admin-site .operator-result-summary strong,.admin-site .reauction-player h3,.admin-site .reauction-price strong{color:#f2f2e9}
+.admin-site .reauction-summary h2,.admin-site .reauction-summary p{color:#eef2e8}
+.admin-site .operator-team-name small,.admin-site .bid-preview{color:#c3cebd}
+.admin-site .operator-selection strong,.admin-site .operator-selection small{color:#eff4e9}
+.admin-site .operator-tag{background:#303c29;border-color:#4b603a;color:#ddf7aa}
+.admin-site .desk-quick .secondary{background:#30382c;color:#f0f6eb;border-color:#52604a}
+.admin-site .desk-quick .secondary:hover:not(:disabled){background:#41543a;color:#fff}
+.admin-site .roster-filter label,.admin-site .searchbox input{color:#f2f2e9}
+.overlay{background:#080a07d9}
+.login-modal,.edit-modal,.photo-lightbox{background:#191d17;color:#f2f2e9;border:1px solid #47513d;border-radius:22px;box-shadow:0 25px 70px #0009}
+.login-modal{border-top:3px solid #d5fa62}
+.login-modal .brand-mark{background:#303e26;color:#d5fa62}
+.login-modal .eyebrow-text{color:#c4e97a}
+.login-modal h2,.edit-modal h2{color:#f2f2e9}
+.login-modal p,.login-modal label,.login-modal .auth-hint,.edit-modal label{color:#c4ccbc}
+.login-modal input,.edit-modal input,.edit-modal select{background:#10130f;color:#f2f2e9;border:1px solid #4a5544}
+.login-modal .primary,.edit-modal .primary{background:#d5fa62;border-color:#d5fa62;color:#14180c;border-radius:100px}
+.login-accent{color:#d5fa62}
+.login-modal .close,.edit-modal .close,.photo-lightbox .close{background:#2b3227;color:#f2f2e9;border-color:#505c49}
+.login-error{color:#ffb8a8!important}
+@media(max-width:720px){.public-auction-flow{gap:15px}.site-footer{display:grid;gap:8px;padding:22px}.match-award .empty-note{margin-top:16px}}
