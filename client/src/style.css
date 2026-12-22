@@ -341,3 +341,47 @@ label{display:grid;gap:7px;font-size:13px;font-weight:700;margin:13px 0;color:#3
   .reauction-symbol svg{width:19px}
   .reauction-summary h2{font-size:15px}
 }
+
+/* Season scoreboard redesign */
+:root{--line:#d7e1e1;--muted:#607579;--radius:18px}
+body{background:#edf3f1;color:#102c2c}
+.site-header{background:#082e2b;border-bottom:3px solid #e1b45c}
+.league-brand strong,.league-brand small{color:#fff}
+.public-site .content{max-width:1380px}
+.public-site .auction-title h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.055em;color:#092f2e}
+.public-site .auction-main.panel{background:radial-gradient(circle at 15% 90%,#216c57,transparent 55%),linear-gradient(120deg,#072d2c,#0d4940);border-color:#286252}
+.public-site .stage-banner{background:#092d2a}
+.public-site .panel{box-shadow:0 10px 32px #153d3012}
+.public-site .primary,.admin-site .primary{background:#167d63;border-color:#167d63}
+.public-site .primary:hover,.admin-site .primary:hover{background:#09644e}
+.tournament-showcase{display:grid;grid-template-columns:.85fr 1.5fr;gap:16px}
+.match-award{background:linear-gradient(145deg,#103f36,#082d29);color:#fff;overflow:hidden}
+.section-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:#bd8b32;margin-bottom:10px}
+.match-award .section-kicker{color:#e9c67c}
+.award-heading{display:flex;align-items:center;gap:10px;color:#f2d28a}
+.award-heading h2,.standings h2{font-size:24px;letter-spacing:-.04em}
+.award-player{display:flex;align-items:center;gap:20px;margin-top:24px}
+.award-player .player-avatar.big{width:105px;height:122px}
+.award-player h3{font-size:24px;color:#fff}
+.award-player p{color:#d9e9e2;margin-top:6px;overflow-wrap:anywhere}
+.match-award .empty-note{color:#d7e7df;margin-top:25px}
+.standings h2{margin-bottom:18px}
+.standings-scroll{overflow:auto}
+.standings table{border-collapse:collapse;width:100%;min-width:420px;text-align:right;font-variant-numeric:tabular-nums}
+.standings th,.standings td{padding:12px 8px;border-bottom:1px solid #e4ece8;font-size:13px}
+.standings th:first-child{text-align:left}
+.standings thead th{color:#687c77;font-size:10px;letter-spacing:.08em}
+.standings td strong{color:#147a5c}
+.standings>small{display:block;color:#647872;margin-top:12px;font-size:11px}
+.tournament-editor form{display:grid;gap:16px}
+.editor-award,.editor-standings{display:grid;gap:14px}
+.editor-award h2,.editor-standings h2{font-size:23px}
+.editor-award label{display:grid;gap:6px}
+.editor-standings fieldset{border:1px solid #dbe5e2;border-radius:12px;padding:14px;min-width:0}
+.editor-standings legend{font-weight:750;padding:0 7px}
+.points-inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.points-inputs label{display:grid;gap:6px;font-size:12px}
+.points-inputs input,.editor-award input,.editor-award select{width:100%;min-width:0}
+.tournament-save{justify-self:start}
+.admin-site .desk-nav .secondary.selected{background:#167d63;border-color:#167d63}
+@media(max-width:720px){.tournament-showcase{grid-template-columns:1fr}.points-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.standings th,.standings td{padding:10px 6px}.award-player .player-avatar.big{width:78px;height:90px}.award-player h3{font-size:20px}}

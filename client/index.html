@@ -41,23 +41,5 @@
     </div>
     <noscript><p>Please enable JavaScript to view the live player auction.</p></noscript>
     <script type="module" src="/src/main.jsx"></script>
-    <script>
-(() => {
-  const site = "Cricket auction";
-  const channel = new BroadcastChannel("dv.studio.v2.personal.visitors");
-  const key = 'dv-local-user-' + site;
-  let user = 'Browser-' + crypto.getRandomValues(new Uint32Array(2)).join('-');
-  try {
-    user = localStorage.getItem(key) || user;
-    localStorage.setItem(key, user);
-  } catch {}
-  function ping() {
-    if (!document.hidden) channel.postMessage({site, user});
-  }
-  ping();
-  setInterval(ping, 10000);
-  document.addEventListener('visibilitychange', ping);
-})();
-</script>
   </body>
 </html>

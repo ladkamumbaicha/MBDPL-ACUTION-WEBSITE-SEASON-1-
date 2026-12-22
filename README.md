@@ -94,3 +94,11 @@ No lifetime uptime guarantee can be made: maintain MongoDB storage/backups, host
 ### First-load and operator-console refresh
 
 The public landing screen now renders branded content immediately while the official state fetch starts in parallel with frontend assets. It displays actual team purses and live bids only after an official response. The optimized screen logo is approximately 54 KB (instead of 275 KB). API failures retry automatically, with visible paused status on stale data. The admin desk now groups the player/leading-bid summary, one-row-per-team bidding, custom/quick bid controls and protected sale actions into an operator console. Player directory supports status filtering and searching by roster number.
+
+## Tournament scoreboard update
+
+The admin navigation includes Tournament. Choose a registered player for Man of the Match and add optional match details. Enter each team's played, won, lost, net run rate and points, then save. The public site displays the award and points table, sorted by points and net run rate. Figures are entered manually, not calculated from fixtures. No fixtures are added.
+
+This release uses a green and gold theme. Existing MongoDB state, auction results, team purses, player photographs and re-auction remain in place. Keep the existing environment variables and state ID on deployment. Back up the database and test the deployed site before an event. A 4-digit PIN is weak for a public admin panel; set a stronger ADMIN_PIN.
+
+Verification: 27 unit tests and the production build passed. The tournament editor and public updates were checked in isolated Chromium at desktop and phone widths using intercepted requests. A live MongoDB connection and deployment were not verified.

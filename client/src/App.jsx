@@ -107,7 +107,8 @@ export function App(){
     </header>
     <main className="main">
       <div className="content">
-        {admin&&<nav className="desk-nav" aria-label="Admin navigation">{[['Admin Dashboard','Auction desk',Gavel],['Players','Players',Users],['Unsold','Unsold players',RotateCcw],['Teams','Teams',ShieldCheck]].map(([id,label,Icon])=><button key={id} type="button" className={'secondary '+(page===id?'selected':'')} aria-current={page===id?'page':undefined} onClick={()=>setPage(id)}><Icon size={17}/>{label}</button>)}<button className="secondary" onClick={exportRoster}><Download size={16}/> Export CSV</button>{installPrompt&&<button className="secondary" onClick={install}><Download size={16}/> Install app</button>}<button className="secondary logout-btn" disabled={auctionBusy} onClick={()=>{setAdmin(false);setAdminToken('');setPage('Auction Room');setModal(null);setPhotoView(null)}} ><LogOut size={16}/> Logout</button></nav>}
+        {admin&&<nav className="desk-nav" aria-label="Admin navigation">{[['Admin Dashboard','Auction desk',Gavel],['Players','Players',Users],['Unsold','Unsold players',RotateCcw],['Teams','Teams',ShieldCheck],['Tournament','Tournament',Trophy]].map(([id,label,Icon])=><button key={id} type="button" className={'secondary '+(page===id?'selected':'')} aria-current={page===id?'page':undefined} onClick={()=>setPage(id)}><Icon size={17}/>{label}</button>)}<button className="secondary" onClick={exportRoster}><Download size={16}/> Export CSV</button>{installPrompt&&<button className="secondary" onClick={install}><Download size={16}/> Install app</button>}<button className="secondary logout-btn" disabled={auctionBusy} onClick={()=>{setAdmin(false);setAdminToken('');setPage('Auction Room');setModal(null);setPhotoView(null)}} ><LogOut size={16}/> Logout</button></nav>}
+        {loaded&&admin&&page==='Tournament'&&<TournamentEditor data={data} disabled={!connected} token={adminToken} acceptData={acceptData} notify={notify}/>}
         {loaded&&admin&&page==='Teams'&&<><PageTitle title="Manage teams" desc="Edit team names, owners and view auction purchases."/><TeamGrid data={data} admin={admin} edit={t=>setModal({type:'team',item:t})}/></>}
         {!admin&&<PublicAuction data={data} loaded={loaded} connected={connected} initialError={initialError}/>}
         {loaded&&admin&&page==='Admin Dashboard'&&<AuctionDesk data={data} disabled={!connected||auctionBusy} busy={auctionBusy} onAction={auctionAction} onPlayers={()=>setPage('Players')} onTeams={()=>setPage('Teams')} onUnsold={()=>setPage('Unsold')} onPhoto={setPhotoView}/>}
@@ -143,6 +144,7 @@ function PublicAuction({data,loaded,connected,initialError}){
    </section></div>
    {loaded&&<>
    <section className="panel purse-panel" aria-label="Team purses"><div className="panel-head"><div><h2>Team purse</h2><p>Remaining auction budget</p></div><Wallet size={24}/></div><div className="purse-table-head"><span>TEAM</span><span>PLAYERS</span><span>AVAILABLE PURSE</span></div>{data.teams.map(t=><div className="purse-row" key={t.id}><div className="purse-team"><span className="team-badge mini" style={{'--team':teamColor(t)}}>{t.short}</span><b>{t.name}</b></div><span className="purse-count">{sold.filter(p=>p.team===t.id).length}</span><strong>{money(t.purse)}</strong></div>)}</section>
+   <TournamentPublic data={data}/>
    <div className="reference-stats">{[['Registered',data.players.length],['Sold',sold.length],['Available',available],['Total remaining purse',money(data.teams.reduce((n,t)=>n+t.purse,0))]].map(([label,value])=><div className="panel stat-tile" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>
    <SoldTracker data={data}/>
    <section className="panel history-panel"><div className="panel-head"><div><h2>Recent team bids</h2><p>Latest bids first</p></div><Activity size={24}/></div>{a.history.length?<div className="history-list">{a.history.slice(0,12).map((h,i)=><div className={'history-row '+(i===0?'latest-bid':'')} key={h.id||h.at+'-'+h.team+'-'+h.amount+'-'+i}><div><span>{teamName(data,h.team)}</span><small>{h.player} · {new Date(h.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</small></div><b>{money(h.amount)}</b></div>)}</div>:<p className="empty-note">No bids yet.</p>}</section>
@@ -151,6 +153,26 @@ function PublicAuction({data,loaded,connected,initialError}){
  </section>
 }
 
+
+function TournamentPublic({data}){
+ const m=data.manOfMatch||{}, player=data.players.find(p=>p.id===m.playerId);
+ const teams=[...data.teams].sort((a,b)=>(Number(b.points)||0)-(Number(a.points)||0)||(Number(b.nrr)||0)-(Number(a.nrr)||0));
+ return <section className="tournament-showcase">
+  <section className="panel match-award"><div className="section-kicker">THE SPOTLIGHT</div><div className="award-heading"><Trophy size={22}/><h2>Man of the Match</h2></div>{player?<div className="award-player"><PlayerPhoto p={player} big/><div><h3>{player.name}</h3><p>{player.role}{player.team?' · '+teamName(data,player.team):''}</p>{m.note&&<p>{m.note}</p>}</div></div>:<p className="empty-note">The next award will appear here.</p>}</section>
+  <section className="panel standings"><div className="section-kicker">SEASON 1</div><h2>Points table</h2><div className="standings-scroll"><table><thead><tr><th>Team</th><th>P</th><th>W</th><th>L</th><th>NRR</th><th>PTS</th></tr></thead><tbody>{teams.map(t=><tr key={t.id}><th scope="row">{t.name}</th><td>{t.played||0}</td><td>{t.won||0}</td><td>{t.lost||0}</td><td>{t.nrr||'0.00'}</td><td><strong>{t.points||0}</strong></td></tr>)}</tbody></table></div><small>P played · W won · L lost · NRR net run rate</small></section>
+ </section>
+}
+function TournamentEditor({data,disabled,token,acceptData,notify}){
+ const [rows,setRows]=useState(()=>data.teams.map(t=>({id:t.id,played:t.played||0,won:t.won||0,lost:t.lost||0,points:t.points||0,nrr:String(t.nrr||'0.00')})));
+ const [award,setAward]=useState(()=>({playerId:data.manOfMatch?.playerId||'',note:data.manOfMatch?.note||''}));
+ const [busy,setBusy]=useState(false);
+ async function save(e){e.preventDefault();if(busy)return;setBusy(true);try{const r=await fetch(api+'/api/tournament',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({revision:data.revision,standings:rows,manOfMatch:award})});const result=await readResponse(r);acceptData(result.data);notify('Tournament details saved')}catch(err){notify(err.message)}finally{setBusy(false)}}
+ const fields=[['played','Played'],['won','Won'],['lost','Lost'],['nrr','Net run rate'],['points','Points']];
+ return <section className="tournament-editor"><PageTitle title="Tournament" desc="Update the points table and Man of the Match."/><form onSubmit={save}>
+ <section className="panel editor-award"><h2>Man of the Match</h2><label>Player<select value={award.playerId} onChange={e=>setAward({...award,playerId:e.target.value})}><option value="">No award selected</option>{data.players.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label>Match details or performance<input value={award.note} maxLength={180} placeholder="e.g. 45 runs and 2 wickets" onChange={e=>setAward({...award,note:e.target.value})}/></label></section>
+ <section className="panel editor-standings"><h2>Points table</h2><p>Enter each team's current results.</p>{rows.map((row,i)=><fieldset key={row.id}><legend>{teamName(data,row.id)}</legend><div className="points-inputs">{fields.map(([key,label])=><label key={key}>{label}<input type={key==='nrr'?'text':'number'} inputMode={key==='nrr'?'decimal':'numeric'} min={key==='nrr'?undefined:0} step={key==='nrr'?undefined:1} required value={row[key]} onChange={e=>setRows(old=>old.map((r,j)=>j===i?{...r,[key]:key==='nrr'?e.target.value:e.target.value===''?'':Number(e.target.value)}:r))}/></label>)}</div></fieldset>)}</section>
+ <button className="primary tournament-save" disabled={disabled||busy}>{busy?'Saving…':'Save tournament updates'}</button></form></section>
+}
 function PageTitle({kicker,title,desc,action}){return <div className="page-title"><div>{kicker&&<span className="eyebrow-text">{kicker}</span>}<h1>{title}</h1><p>{desc}</p></div>{action}</div>}
 function EditModal({modal,data,onClose,onTeam,onPlayer,token,onDelete,deleteDisabled}){
  const item=modal.item; const [form,setForm]=useState({...item})
